@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="800" y="58" text-anchor="middle" font-size="34" font-weight="bold" fill="#222">Security model: BGW vs MASCOT (Beaver triples + MACs)</text>
+
+  <!-- header row -->
+  <rect x="40" y="90" width="380" height="64" fill="#eeeeee" stroke="#bbb"/>
+  <rect x="420" y="90" width="570" height="64" fill="#2f6db5" stroke="#bbb"/>
+  <rect x="990" y="90" width="570" height="64" fill="#2e8b57" stroke="#bbb"/>
+  <text x="705" y="132" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">BGW</text>
+  <text x="1275" y="132" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">MASCOT / SPDZ</text>
+
+  <!-- row backgrounds: 8 rows, height 80, start y=154 -->
+  <g stroke="#ccc" stroke-width="1">
+    <rect x="40" y="154" width="1520" height="80" fill="#ffffff"/>
+    <rect x="40" y="234" width="1520" height="80" fill="#fff6e8"/>
+    <rect x="40" y="314" width="1520" height="80" fill="#fff6e8"/>
+    <rect x="40" y="394" width="1520" height="80" fill="#ffffff"/>
+    <rect x="40" y="474" width="1520" height="80" fill="#f8f8f8"/>
+    <rect x="40" y="554" width="1520" height="80" fill="#ffffff"/>
+    <rect x="40" y="634" width="1520" height="80" fill="#f8f8f8"/>
+    <rect x="40" y="714" width="1520" height="80" fill="#ffffff"/>
+    <line x1="420" y1="154" x2="420" y2="794"/>
+    <line x1="990" y1="154" x2="990" y2="794"/>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="21" font-weight="bold" fill="#333">
+    <text x="60" y="201">Secret sharing</text>
+    <text x="60" y="281">Max corrupted parties</text>
+    <text x="60" y="361">Example: n = 3</text>
+    <text x="60" y="441">Assumption</text>
+    <text x="60" y="521">Security type</text>
+    <text x="60" y="601">Output guarantee</text>
+    <text x="60" y="681">Cheating handled by</text>
+    <text x="60" y="761">Cost profile</text>
+  </g>
+
+  <!-- BGW column -->
+  <g font-size="20" fill="#222">
+    <text x="440" y="188">Shamir, degree t</text>
+    <text x="440" y="216" font-size="17" fill="#555">any t+1 shares reconstruct</text>
+
+    <text x="440" y="268">semi-honest: t &lt; n/2</text>
+    <text x="440" y="296" font-weight="bold" fill="#c0392b">malicious:  t &lt; n/3</text>
+
+    <text x="440" y="348">1 semi-honest party</text>
+    <text x="440" y="376" font-weight="bold" fill="#c0392b">0 malicious parties (perfect) *</text>
+
+    <text x="440" y="441">honest majority</text>
+
+    <text x="440" y="521">perfect (information-theoretic)</text>
+
+    <text x="440" y="588">guaranteed output delivery</text>
+    <text x="440" y="616" font-size="17" fill="#555">(malicious case, t &lt; n/3)</text>
+
+    <text x="440" y="681">error correction (Reed–Solomon / VSS)</text>
+
+    <text x="440" y="748">no preprocessing;</text>
+    <text x="440" y="776">degree reduction at every gate</text>
+  </g>
+
+  <!-- MASCOT column -->
+  <g font-size="20" fill="#222">
+    <text x="1010" y="188">additive n-out-of-n</text>
+    <text x="1010" y="216" font-size="17" fill="#555">+ SPDZ MAC: Σ mᵢ = α·x</text>
+
+    <text x="1010" y="268" font-weight="bold" fill="#2e8b57">malicious: t ≤ n − 1</text>
+    <text x="1010" y="296" font-size="17" fill="#555">(all but one party)</text>
+
+    <text x="1010" y="361" font-weight="bold" fill="#2e8b57">up to 2 malicious parties</text>
+
+    <text x="1010" y="441">dishonest majority</text>
+
+    <text x="1010" y="508">offline: computational (OT)</text>
+    <text x="1010" y="536">online: statistical (MAC forgery ≈ 1/|F|)</text>
+
+    <text x="1010" y="588">security with abort</text>
+    <text x="1010" y="616" font-size="17" fill="#555">(no fairness: cheater can force an abort)</text>
+
+    <text x="1010" y="681">detect &amp; abort (MAC check, sacrifice)</text>
+
+    <text x="1010" y="748">heavy preprocessing (OT, COPE);</text>
+    <text x="1010" y="776">light online (open ε, δ per gate)</text>
+  </g>
+
+  <!-- footnotes -->
+  <g font-size="17" fill="#444">
+    <text x="40" y="830">* With a broadcast channel and statistical security, t &lt; n/2 is possible (Rabin–Ben-Or 1989).</text>
+    <text x="40" y="858">Beaver triples alone don't raise the threshold: additive n-of-n sharing + MACs + OT-based preprocessing do.</text>
+    <text x="40" y="886">Without an honest majority, guaranteed output (fairness) is impossible in general (Cleve 1986).</text>
+  </g>
+</svg>
