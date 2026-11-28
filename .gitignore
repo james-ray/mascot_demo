@@ -1,0 +1,6 @@
+# build output
+/mascot-demo
+# run_3nodes.sh logs
+/logs/
+# IDE
+/.idea/
